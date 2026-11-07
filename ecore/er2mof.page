@@ -8,21 +8,21 @@ title: ER 2 RE Metamodel
 //Not including methods of classes and constraints related with method invocation.
 
 abstract BaseNamed
-    name : string 
-	//Names have a non-zero length, and consist of letters, digits and the underscore.
+    name : string
+        //Names have a non-zero length, and consist of letters, digits and the underscore.
 
 abstract BaseValue
-    content : string 
-    dataType -> BaseDataType 
+    content : string
+    dataType -> BaseDataType
         [parent in this.value]
     attrMap -> BaseAttrMap *
         [parent in this.value]
     [all self2:BaseValue|(self2!=this) => (this.content.ref != self2.content.ref || this.dataType.ref != self2.dataType.ref)]
 
 abstract BaseAttrMap
-    attribute -> BaseAttribute 
+    attribute -> BaseAttribute
         [parent in this.attrMap]
-    value -> BaseValue 
+    value -> BaseValue
         [parent in this.attrMap]
     instance -> ErSemInstance ?
         [parent in this.attrMap]
@@ -48,16 +48,16 @@ abstract BaseAttrMap
     [relDBState xor erState]
 
 
-abstract BaseDataType : BaseNamed 
+abstract BaseDataType : BaseNamed
     attribute -> BaseAttribute *
         [parent in this.dataType]
     value -> BaseValue *
         [parent in this.dataType]
     [all self2:BaseDataType|self2.name.ref = this.name.ref => self2 = this]
 
-abstract BaseAttribute : BaseNamed 
+abstract BaseAttribute : BaseNamed
     isKey ?
-    dataType -> BaseDataType 
+    dataType -> BaseDataType
         [parent in this.attribute]
     attrMap -> BaseAttrMap *
         [parent in this.attribute]
@@ -69,16 +69,16 @@ abstract BaseAttribute : BaseNamed
         [parent in this.attribute]
     [#entity + #relship + #relSchema = 1]
 
-abstract ErSynRelend : BaseNamed 
-    relship -> ErSynRelship 
+abstract ErSynRelend : BaseNamed
+    relship -> ErSynRelship
         [parent in this.relend]
-    entity -> ErSynEntity 
+    entity -> ErSynEntity
         [parent in this.relend]
     relendMap -> ErSemRelendMap *
         [parent in this.relend]
     [this.entity.erSchema = this.relship.erSchema] //In this constraint, "ref" is not needed, since entity and relship have different types.
 
-abstract ErSynErSchema : BaseNamed 
+abstract ErSynErSchema : BaseNamed
     entity -> ErSynEntity +
         [parent in this.erSchema]
     relship -> ErSynRelship *
@@ -92,8 +92,8 @@ abstract ErSynErSchema : BaseNamed
     [all disj r1;r2:relship|r1.name.ref != r2.name.ref]
     [all e:entity|all r:relship| e.name.ref != r.name.ref] //In this constraint, "ref" is needed. But it's easy to be forgotten, since e and r have different types.
 
-abstract ErSynRelship : BaseNamed 
-    erSchema -> ErSynErSchema 
+abstract ErSynRelship : BaseNamed
+    erSchema -> ErSynErSchema
         [parent in this.relship]
     relend -> ErSynRelend 2..*
         [parent in this.relship]
@@ -106,8 +106,8 @@ abstract ErSynRelship : BaseNamed
     [all r:relend|all a:attribute| r.name.ref != a.name.ref]
     [no a:attribute|a.isKey]
 
-abstract ErSynEntity : BaseNamed 
-    erSchema -> ErSynErSchema 
+abstract ErSynEntity : BaseNamed
+    erSchema -> ErSynErSchema
         [parent in this.entity]
     attribute -> BaseAttribute *
         [parent in this.entity]
@@ -116,16 +116,16 @@ abstract ErSynEntity : BaseNamed
     instance -> ErSemInstance *
         [parent in this.entity]
     [all disj a1;a2:attribute|a1.name.ref != a2.name.ref]
-    
+
 
 abstract ErSemRelendMap
-    relend -> ErSynRelend 
+    relend -> ErSynRelend
         [parent in this.relendMap]
-    link -> ErSemLink 
+    link -> ErSemLink
         [parent in this.relendMap]
     erState -> ErSemErState +
         [parent in this.relendMap]
-    instance -> ErSemInstance 
+    instance -> ErSemInstance
         [parent in this.relendMap]
     [all self2:ErSemRelendMap|(this != self2) => ((this.relend.ref = self2.relend.ref && this.link.ref = self2.link.ref)=>(this.erState.ref != self2.erState.ref && this.instance.ref != self2.instance.ref))]
     [relend.entity = instance.entity]
@@ -140,15 +140,15 @@ abstract ErSemInstance
         [parent in this.instance]
     relendMap -> ErSemRelendMap *
         [parent in this.instance]
-    entity -> ErSynEntity 
+    entity -> ErSynEntity
         [parent in this.instance]
     erState -> ErSemErState +
         [parent in this.instance]
-    [entity.attribute = attrMap.attribute] 
+    [entity.attribute = attrMap.attribute]
     [entity.erSchema = erState.erSchema]
 
 
-  
+
 abstract ErSemLink
     erState -> ErSemErState +
         [parent in this.link]
@@ -156,7 +156,7 @@ abstract ErSemLink
         [parent in this.link]
     relendMap -> ErSemRelendMap 2..*
         [parent in this.link]
-    relship -> ErSynRelship 
+    relship -> ErSynRelship
         [parent in this.link]
     [relship.attribute = attrMap.attribute]
     [relship.relend = relendMap.relend]
@@ -171,14 +171,14 @@ abstract ErSemErState
         [parent in this.erState]
     instance -> ErSemInstance *
         [parent in this.erState]
-    erSchema -> ErSynErSchema 
+    erSchema -> ErSynErSchema
         [parent in this.erState]
     trans -> Er2RelTrans ?
         [parent in this.erState]
     relDBState -> RelSemRelDBState ?
         [parent in this.erState]
 
-abstract RelSynRelDBSchema : BaseNamed 
+abstract RelSynRelDBSchema : BaseNamed
     relSchema -> RelSynRelSchema +
         [parent in this.relDBSchema]
     relDBState -> RelSemRelDBState *
@@ -187,12 +187,12 @@ abstract RelSynRelDBSchema : BaseNamed
         [parent in this.relDBSchema]
     [all self2:RelSynRelDBSchema|self2.name.ref = this.name.ref => self2 = this]
     [all disj r1;r2:relSchema|r1.name.ref != r2.name.ref]
-    
 
-abstract RelSynRelSchema : BaseNamed 
+
+abstract RelSynRelSchema : BaseNamed
     attribute -> BaseAttribute +
         [parent in this.relSchema]
-    relDBSchema -> RelSynRelDBSchema 
+    relDBSchema -> RelSynRelDBSchema
         [parent in this.relSchema]
     tuple -> RelSemTuple *
         [parent in this.relSchema]
@@ -203,7 +203,7 @@ abstract RelSemRelDBState
         [parent in this.relDBState]
     attrMap -> BaseAttrMap *
         [parent in this.relDBState]
-    relDBSchema -> RelSynRelDBSchema 
+    relDBSchema -> RelSynRelDBSchema
         [parent in this.relDBState]
     trans -> Er2RelTrans ?
         [parent in this.relDBState]
@@ -215,15 +215,15 @@ abstract RelSemTuple
         [parent in this.tuple]
     attrMap -> BaseAttrMap +
         [parent in this.tuple]
-    relSchema -> RelSynRelSchema 
+    relSchema -> RelSynRelSchema
         [parent in this.tuple]
     [relSchema.attribute = attrMap.attribute]
     [relSchema.relDBSchema = relDBState.relDBSchema]
 
 abstract Er2RelTrans
-    erSchema -> ErSynErSchema 
+    erSchema -> ErSynErSchema
         [parent in this.trans]
-    relDBSchema -> RelSynRelDBSchema 
+    relDBSchema -> RelSynRelDBSchema
         [parent in this.trans]
     erState -> ErSemErState *
         [parent in this.trans]

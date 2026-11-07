@@ -26,7 +26,7 @@ abstract Element
 There are many types of `Element`s in a BMM model but two are most important: `End`s and `Mean`s. `End`s are what an enterprise is trying to accomplish. `Mean`s are the ways of accomplishing the `End`s.
 
 ```clafer
-abstract End : Element	
+abstract End : Element  
     attainable ?
     xor term
         short
@@ -48,11 +48,11 @@ Ends
 The `Vision` is *what* an enterprise is supposed to look like, without regard to *how* it can be achieved.
 
 ```clafer
-abstract Vision : End		
+abstract Vision : End       
     [ enterprise ]
     [ long ]
-    amplifiedBy -> Goal + 		// inverseOf amplifies
-    madeOperativeBy -> Mission  	// inverseOf makesOperative
+    amplifiedBy -> Goal +       // inverseOf amplifies
+    madeOperativeBy -> Mission      // inverseOf makesOperative
 ```
 
 A `DesiredResult` is a different type of `End` than the `Vision` and represents a tangible outcome that can be either `qualitative` or `quantitative`.
@@ -67,7 +67,7 @@ abstract DesiredResult : End
 
 ```clafer
 abstract Goal : DesiredResult
-    amplifies -> Vision		// inverseOf isAmplifiedBy
+    amplifies -> Vision     // inverseOf isAmplifiedBy
     general
     ongoing
     [ businessArea ]
@@ -98,9 +98,9 @@ Means
 
 ```clafer
 abstract CourseOfAction : Mean
-    channelsEffortsToward -> DesiredResult	// inverseOf supportedBy
-    governedBy -> Directive  				// inverseOf governs
-    formulatedBasedOn -> Directive  		// inverseOf sourceOf
+    channelsEffortsToward -> DesiredResult  // inverseOf supportedBy
+    governedBy -> Directive                 // inverseOf governs
+    formulatedBasedOn -> Directive          // inverseOf sourceOf
     //realizedBy -> BusinessProcess
     xor scope
         broad
@@ -140,8 +140,8 @@ abstract Tactic : CourseOfAction
 
 ```clafer
 abstract Mission : Mean
-    makesOperative -> Vision	  	// inverseOf madeOperativeBy
-    plannedByMeansOf -> Strategy  	// inverseOf aComponentOfTHePlanFor
+    makesOperative -> Vision        // inverseOf madeOperativeBy
+    plannedByMeansOf -> Strategy    // inverseOf aComponentOfTHePlanFor
 ```
 
 ```clafer
@@ -207,11 +207,11 @@ Other Elements
 
 ```clafer
 abstract Regulation : Element 
-   aRolePlayedBy -> Directive 		// inverseOf actsAs
+   aRolePlayedBy -> Directive       // inverseOf actsAs
 ```
 
 ```clafer
-abstract or Influencer : Element	// multiple inheritance in spec expressed by 'or' groups
+abstract or Influencer : Element    // multiple inheritance in spec expressed by 'or' groups
     or externalInfluencer
         environment
         technology
@@ -269,11 +269,11 @@ abstract PotentialImpact : Element
     providesImpetusFor -> Directive
     xor type
         risk
-            probabilityOfLoss : integer 	// in %
+            probabilityOfLoss : integer     // in %
             potentialLoss : integer
-            unitOfMeasure -> Currency			
+            unitOfMeasure -> Currency           
         potentialReward
-            probabilityOfGain : integer 	// in %
+            probabilityOfGain : integer     // in %
             potentialGain : integer
             unitOfMeasure -> Currency
 ```

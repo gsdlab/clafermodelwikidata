@@ -216,18 +216,18 @@ We describe our terminology related to the inheritance hierarchy below.
 <td>
 
 ```clafer
-abstract E
-abstract F : E
-abstract G : F
-abstract H : E
+abstract P
+abstract Q : P
+abstract R : Q
+abstract S : P
 ```
 
 </td>
 <td>
-`E` is a root type, a direct super type of `F` and a super type of `G`.<br>
-`F` is a direct subtype of `E`, a direct super type of `G`, and sibling type of `H`.<br>
-`G` is a direct subtype of `B` and subtype of `E`.<br>
-`H` is a direct subtype of `E` and sibling type of `F`.<br>
+`P` is a root type, a direct super type of `Q` and a super type of `R`.<br>
+`Q` is a direct subtype of `P`, a direct super type of `R`, and sibling type of `S`.<br>
+`R` is a direct subtype of `Q` and subtype of `P`.<br>
+`S` is a direct subtype of `P` and sibling type of `Q`.<br>
 </td>
 </tr>
 </table>
@@ -321,14 +321,14 @@ nothing (default) (mandatory = exactly one instance),
 <td>
 
 ```clafer
-UnitNo -> integer ?	 
-City -> string		 
+UnitNo -> integer ?  
+City -> string       
 child -> Person *     
 participants -> Person + 
-hand 2			 
-doors 3..5		 
-flavour 2..*	         
-LochnessMonster  0	 
+hand 2           
+doors 3..5       
+flavour 2..*             
+LochnessMonster  0   
 ```
 
 </td>
@@ -372,7 +372,7 @@ mux Title
 2..3 Flavour
   Strawberry
   Chocolate
-  Vanilla	 
+  Vanilla    
 ```
 
 </td>

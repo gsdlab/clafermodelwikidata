@@ -9,7 +9,7 @@ title: Declarative Workflow Metamodel
 enum State = waiting | running | done | skipped | failed | canceled
 
 abstract OrgUnit
-    name : string 
+    name : string
     super -> OrgUnit ?
         [parent in this.sub]
     sub -> OrgUnit *
@@ -18,45 +18,45 @@ abstract OrgUnit
         [parent in this.orgUnit]
 
 abstract BindingObject
-    name : string 
+    name : string
     activity -> Activity *
         [parent in this.bindingObject]
 
-abstract Role : BindingObject 
+abstract Role : BindingObject
     orgUnit -> OrgUnit ?
         [parent in this.role]
     person -> Person *
         [parent in this.role]
 
-abstract Person : BindingObject 
+abstract Person : BindingObject
     role -> Role *
         [parent in this.person]
 
 abstract DataObject
-    classname : string 
+    classname : string
     activity -> Activity ?
         [parent in this.dataObject]
 
-abstract DataRead : DataObject 
-    selection : string 
+abstract DataRead : DataObject
+    selection : string
 
-abstract DataCreate : DataObject 
+abstract DataCreate : DataObject
 
-abstract DataEdit : DataObject 
-    selection : string 
+abstract DataEdit : DataObject
+    selection : string
 
 abstract DataflowObject
     activity -> Activity 2..*
         [parent in this.dataflowObject]
 
-abstract PatientData : DataflowObject 
-    name : string 
-    age : int 
-    urgency : int 
-    disease -> Disease 
+abstract PatientData : DataflowObject
+    name : string
+    age : int
+    urgency : int
+    disease -> Disease
 
 abstract Disease
-    name : string 
+    name : string
 
 abstract FlowObject
     process -> Process ?
@@ -66,34 +66,34 @@ abstract FlowObject
     succ -> FlowObject *
         [parent in this.pred]
 
-abstract FlowOperator : FlowObject 
+abstract FlowOperator : FlowObject
 
-abstract AndOperator : FlowOperator 
+abstract AndOperator : FlowOperator
 
-abstract MergeOperator : FlowOperator 
+abstract MergeOperator : FlowOperator
 
-abstract Discriminator : FlowOperator 
+abstract Discriminator : FlowOperator
 
 abstract Process
-    name : string 
+    name : string
     flowObject -> FlowObject *
         [parent in this.process]
 
-abstract CancelProcess : Process 
+abstract CancelProcess : Process
 
-abstract ActivityGroup : FlowObject 
-    name : string 
-    before -> ActivityGroup *
-        [parent in this.until]
-    until -> ActivityGroup *
-        [parent in this.before]
+abstract ActivityGroup : FlowObject
+    name : string
+    beforeGroup -> ActivityGroup *
+        [parent in this.untilGroup]
+    untilGroup -> ActivityGroup *
+        [parent in this.beforeGroup]
     guard -> Guard *
         [parent in this.option]
 
-abstract Activity : ActivityGroup 
-    state -> State 
-    start : int 
-    finish : int 
+abstract Activity : ActivityGroup
+    state -> State
+    start : int
+    finish : int
     dataObject -> DataObject *
         [parent in this.activity]
     dataflowObject -> DataflowObject *
@@ -107,82 +107,82 @@ abstract Activity : ActivityGroup
     bindingObject -> BindingObject *
         [parent in this.activity]
     activities -> Activity *
-	[this in pred]
+        [this in pred]
     [all a:Activity|a in pred => a in activities]
     ops -> Group *
-	[this in pred]
+        [this in pred]
     [all g:Group| g in pred => g in ops]
     [state = running => ((all a:activities|a.state = done || a.state = skipped)&&(all a:ops.activity|a.state = done || a.state = skipped))]
 
-abstract Cancel : Activity 
+abstract Cancel : Activity
 
-abstract Iteration : Activity 
-    iterCount : int 
-    iterMax : int 
+abstract Iteration : Activity
+    iterCount : int
+    iterMax : int
     activity -> Activity *
         [parent in this.iteration]
 
-abstract MultiInstance : Activity 
-    noOfInst : int 
+abstract MultiInstance : Activity
+    noOfInst : int
     activity -> Activity *
         [parent in this.multiInstance]
 
-abstract MIWithoutSync : MultiInstance 
+abstract MIWithoutSync : MultiInstance
 
-abstract MIWithSync : MultiInstance 
+abstract MIWithSync : MultiInstance
 
-abstract MIRuntime : MultiInstance 
+abstract MIRuntime : MultiInstance
 
-abstract MIRuntimeWithAdd : MultiInstance 
+abstract MIRuntimeWithAdd : MultiInstance
 
-abstract Decision : Activity 
+abstract Decision : Activity
     guard_ -> Guard *
         [parent in this.decision]
 
-abstract OrDecision : Decision 
+abstract OrDecision : Decision
 
-abstract XorDecision : Decision 
+abstract XorDecision : Decision
 
-abstract NandDecision : Decision 
+abstract NandDecision : Decision
 
 abstract Timer
-    ticks : int 
-    seconds : int 
+    ticks : int
+    seconds : int
 
-abstract Group : ActivityGroup 
+abstract Group : ActivityGroup
     activity -> Activity +
         [parent in this.group]
     iterationGroup -> IterationGroup ?
         [parent in this.group]
     activities -> Activity *
-	[this in pred]
+        [this in pred]
     [all a:Activity|a in pred => a in activities]
     ops -> Group *
-	[this in pred]
+        [this in pred]
     [all g:Group| g in pred => g in ops]
     [(some a:activity|a.state = running) => ((all a:activities|a.state = done || a.state = skipped)&&(all a:ops.activity|a.state = done || a.state = skipped))]
 
-abstract DeferredChoice : Group 
+abstract DeferredChoice : Group
 
-abstract InterleavedParallelRouting : Group 
+abstract InterleavedParallelRouting : Group
 
-abstract Parallel : Group 
+abstract Parallel : Group
 
-abstract IterationGroup : Group 
-    iterCount : int 
-    iterMax : int 
+abstract IterationGroup : Group
+    iterCount : int
+    iterMax : int
     group -> Group *
         [parent in this.iterationGroup]
 
-abstract MultiMerge : IterationGroup 
+abstract MultiMerge : IterationGroup
 
 abstract Guard
-    condition : string 
+    condition : string
     selected ?
     decision -> Decision ?
         [parent in this.guard_]
     option -> ActivityGroup *
-        [parent in this.guard]  
+        [parent in this.guard]
 
 ```
 

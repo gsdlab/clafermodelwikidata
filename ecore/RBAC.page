@@ -7,7 +7,7 @@ title: RBAC metamodel
 //RBAC metamodel
 
 abstract User
-    name : string 
+    name : string
     maxRoles : int ?
     maxRolesRespectingHierarchy ?
     maxSessions : int ?
@@ -19,28 +19,28 @@ abstract User
         [parent in this.succ]
     succ -> User ?
         [parent in this.pred]
-    snapshot -> Snapshot 
+    snapshot -> Snapshot
         [parent in this.user]
     numberOfRoles:int
-	[this = if maxRolesRespectingHierarchy then (#(role++role.junior)) else (#role)]
+        [this = (if maxRolesRespectingHierarchy then (#(role++role.junior)) else (#role))]
     [maxRoles => numberOfRoles < maxRoles]
     [maxSessions => #session < maxSessions]
     [all r:Resource|r.resourceBasedDynamicSeparationOfDuty => (one u_r:User_Resource|u_r.usr = this && u_r.res = r && lone u_r.tempSet1.action)]
     [all r:Resource|r.historyBasedDynamicSeparationOfDuty =>(one u_r:User_Resource|u_r.usr = this && u_r.res = r && #u_r.tempSet1.action < #r.action)]
     [succ => succ.snapshot = snapshot.succ]
     [succ => succ.name.ref = name.ref]
-    
+
 
 
 User_Resource *//Hepler clafer, used to implement set comprehensions in constraints that quantifies over all pairs of User-Resource.
     usr -> User
     res -> Resource
     tempSet1 -> Access*
-	[this in res.access && this.session.user in (usr ++ usr.succ)]
+        [this in res.access && this.session.user in (usr ++ usr.succ)]
     [all a:Access| (a in res.access && a.session.user in (usr ++ usr.succ)) => a in tempSet1]
 
 abstract Role
-    name : string 
+    name : string
     maxMembers : int ?
     maxJuniors : int ?
     exclusiveJuniorsAllowed ?
@@ -70,16 +70,16 @@ abstract Role
     [maxSeniors => #senior < maxSeniors]
     [exclusiveJuniorsAllowed ||(all r1;r2:junior|(all m:r1.mutuallyExclusiveA |(m.wrtUserAssignment && m.roleB = r2) => m.identicalSeniorAllowed) &&(all m:r1.mutuallyExclusiveB |(m.wrtUserAssignment && m.roleB = r2) => m.identicalSeniorAllowed) )]
 //Bug: Can't quantify over set union: [all a:(mutuallyExclusiveA++mutuallyExclusiveB)|......]
-    
+
 
 
 abstract Permission
-    name : string 
+    name : string
     maxRoles : int ?
     maxSessions : int ?
     action -> Action *
         [parent in this.permission]
-    resource -> Resource 
+    resource -> Resource
         [parent in this.permission]
     role -> Role *
         [parent in this.permission]
@@ -95,11 +95,11 @@ Permission_Snapshot * //Hepler clafer, used to implement set comprehensions in c
     perm -> Permission
     snap -> Snapshot
     sess -> Session *
-	[this in perm.role.session && this.user.snapshot = snap]
+        [this in perm.role.session && this.user.snapshot = snap]
     [all s:Session|(s in perm.role.session && s.user.snapshot = snap) => s in sess]
 
 abstract Action
-    name : string 
+    name : string
     access -> Access *
         [parent in this.action]
     mutuallyExclusiveA -> MutuallyExclusiveActions *
@@ -112,7 +112,7 @@ abstract Action
         [parent in this.action]
 
 abstract Resource
-    name : string 
+    name : string
     resourceBasedDynamicSeparationOfDuty ?
     historyBasedDynamicSeparationOfDuty ?
     access -> Access *
@@ -123,16 +123,16 @@ abstract Resource
         [parent in this.resource]
 
 abstract Session
-    id : string 
-    user -> User 
+    id : string
+    user -> User
         [parent in this.session]
     role -> Role *
         [parent in this.session]
     access -> Access *
         [parent in this.session]
-	neededPermissions -> Permission *
-	    [this in parent.action.permission && this.resource = parent.resource]
-	[all p:Permission|(p in this.action.permission && p.resource = this.resource) => p in neededPermissions]
+        neededPermissions -> Permission *
+            [this in parent.action.permission && this.resource = parent.resource]
+        [all p:Permission|(p in this.action.permission && p.resource = this.resource) => p in neededPermissions]
     pred -> Session ?
         [parent in this.succ]
     succ -> Session ?
@@ -141,15 +141,15 @@ abstract Session
     [all a:access|some a.neededPermissions && a.neededPermissions in (role.permission ++ role.junior.permission)]
     [this not in succ && (some s:Snapshot| (Snapshot -- s) in s.succ)]
     [succ => succ.user = user.succ]
-    [succ => succ.id.ref = id.ref]				
-	
+    [succ => succ.id.ref = id.ref]
+
 abstract Access
-    id : string 
-    session -> Session 
+    id : string
+    session -> Session
         [parent in this.access]
-    action -> Action 
+    action -> Action
         [parent in this.access]
-    resource -> Resource 
+    resource -> Resource
         [parent in this.access]
     pred -> Access ?
         [parent in this.succ]
@@ -169,33 +169,33 @@ abstract PrerequisiteActions_Resource *
     prerquis -> PrerequisiteActions
     resc -> Resource
     tempSet1 -> Access *
-	[this in prerquis.dependent.access && this.resource = resc]
+        [this in prerquis.dependent.access && this.resource = resc]
     [all a:Access|(a in prerquis.dependent.access && a.resource = resc) => a in tempSet1]
 */
 
 abstract MutuallyExclusive
-    id : string 
+    id : string
     wrtUserAssignment ?
     identicalSeniorAllowed ?
     wrtPermissionAssignment ?
     wrtActiveRoles ?
     wrtJuniors ?
     wrtSeniors ?
-    roleA -> Role 
+    roleA -> Role
         [parent in this.mutuallyExclusiveA]
-    roleB -> Role 
+    roleB -> Role
         [parent in this.mutuallyExclusiveB]
     [wrtUserAssignment || wrtPermissionAssignment || wrtActiveRoles|| wrtJuniors || wrtSeniors]
     [roleA != roleB]
 
 abstract MutuallyExclusiveActions
-    id : string 
+    id : string
     wrtResourceAndUser ?
-    roleA -> Action 
+    roleA -> Action
         [parent in this.mutuallyExclusiveA]
-    roleB -> Action 
+    roleB -> Action
         [parent in this.mutuallyExclusiveB]
-    
+
 
 abstract Snapshot
     pred -> Snapshot ?
@@ -203,7 +203,7 @@ abstract Snapshot
     succ -> Snapshot ?
         [parent in this.pred]
     user -> User *
-        [parent in this.snapshot]  
+        [parent in this.snapshot]
 ```
 
 ```{.clafer .summary}
