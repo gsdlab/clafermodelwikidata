@@ -3,9 +3,9 @@ title: Example-Driven Modeling Using Clafer
 toc: false
 ...
 
-Examples for the paper [Example-Driven Modeling Using Clafer](http://gsd.uwaterloo.ca/node/537). 
+Examples for the paper [Example-Driven Modeling Using Clafer](https://gsd.uwaterloo.ca/publications/view/537.html). 
 
-The model compiles and instantiates with Clafer/ClaferIG `v0.4.2` (revised on 2015-10-20).
+The model compiles with Clafer 0.5.7 (revised on 2026-11-07). The model was written for Clafer/ClaferIG 0.4.2, and the outputs of ClaferIG shown below are from that version.
 
 > "We learn by example and by direct experience because there are real limits to the adequacy of verbal instruction." 
 --Malcolm Gladwell

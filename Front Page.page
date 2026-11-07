@@ -4,7 +4,7 @@ title: Welcome to Clafer 0.5.7 Model Wiki!
 
 # Introduction
 
-This is a public instance of the [ClaferWiki](https://github.com/gsdlab/claferwiki#readme) to serve as a model repository. We are publishing example models that showcase [Clafer](http://clafer.org) as a lightweight structural modeling language. Since version 0.5.0, Clafer also includes [behavior modeling capabilities but without any reasoning support](https://www.clafer.org/2019/01/by-micha-antkiewicz-jan-6-2019-our-new.html).
+This is a public instance of the [ClaferWiki](https://github.com/gsdlab/claferwiki#readme) to serve as a model repository. We are publishing example models that showcase [Clafer](http://clafer.org) as a lightweight structural modeling language. Since version 0.5.0, Clafer also includes [behavior modeling capabilities](https://www.clafer.org/2019/01/by-micha-antkiewicz-jan-6-2019-our-new.html), and since version 0.5.6, [reasoning about behavior](https://www.clafer.org/2026/11/clafer-tools-and-web-tools-056-released.html): ClaferIG generates traces of temporal models.
 For installation, visit [Software](http://www.clafer.org/p/software.html).
 
 Each wiki page contains a single Clafer model. The model can be split into model fragments and interwoven with rich-text contents (i.e., *literate modeling*). The model is compiled using the Clafer compiler and rendered as HTML, which provides syntax and error highlighting and hyperlinking, and as a Graph, which provides a different view on the model that emphasizes inheritance and references. Double click on the graph shows/hides references.
@@ -89,7 +89,6 @@ Some methodological advice on modeling in Clafer from Alexandr Murashkin's MMath
 
 ## Selected posts and presentations from [clafer.org](http://clafer.org)
 
-* 2015-07-29 [Clafer 0.4.0 PowerPoint slide show](http://gsd.uwaterloo.ca/clafer-tools-bin/2015.07.27-Antkiewicz-Clafer-0.4.0.ppsx)
 * 2015-07-28 [Accessing Clafer Models Programmatically](http://www.clafer.org/2014/08/accessing-clafer-models-programmatically.html)
 * 2015-06-03 [Inheritance of Group Cardinality](http://www.clafer.org/2015/06/inheritance-of-group-cardinality.html)
 * 2015-01-20 [Explaining Clafer Semantics by Example](http://www.clafer.org/2015/01/explaining-clafer-semantics-by-example.html)
@@ -159,19 +158,17 @@ We let the reader appreciate the simplicity, conciseness, and declarative nature
 
 ### Ecore metamodels from Juan
 
-* [ER 2 RE Metamodel](ecore/er2mof). [(ecore source)](http://www.cs.colostate.edu/remodd/v1/content/er-2-re-metamodel-ecore-format-ocl-well-formedness-rules)
-* [CPFSTool Metamodel](ecore/cpfs). [(ecore source)](http://www.cs.colostate.edu/remodd/v1/content/cpfstool-metamodel-ecore-format-ocl-well-formedness-rules)
-* [OMG Diagram Definition metamodels](ecore/omgdd). [(ecore source)](http://www.cs.colostate.edu/remodd/v1/content/omg-diagram-definition-metamodels-ocl-well-formedness-rules)
-* [Declarative Workflow Metamodel](ecore/workflow). [(ecore source)](http://www.cs.colostate.edu/remodd/v1/content/declarative-workflow-metamodel-ecore-format-ocl-well-formedness-rules)
-* [RBAC metamodel](ecore/RBAC). [(ecore source)](http://www.cs.colostate.edu/remodd/v1/content/rbac-metamodel-ecore-format-ocl-well-formedness-rules)
+* [ER 2 RE Metamodel](ecore/er2mof). [(ecore source, archived)](https://web.archive.org/web/20201127070827/https://www.cs.colostate.edu/remodd/v1/content/er-2-re-metamodel-ecore-format-ocl-well-formedness-rules)
+* [CPFSTool Metamodel](ecore/cpfs). [(ecore source, archived)](https://web.archive.org/web/20201127070705/https://www.cs.colostate.edu/remodd/v1/content/cpfstool-metamodel-ecore-format-ocl-well-formedness-rules)
+* [OMG Diagram Definition metamodels](ecore/omgdd). [(ecore source, archived)](https://web.archive.org/web/20201127060714/https://www.cs.colostate.edu/remodd/v1/content/omg-diagram-definition-metamodels-ocl-well-formedness-rules)
+* [Declarative Workflow Metamodel](ecore/workflow). [(ecore source, archived)](https://web.archive.org/web/20201127070611/https://www.cs.colostate.edu/remodd/v1/content/declarative-workflow-metamodel-ecore-format-ocl-well-formedness-rules)
+* [RBAC metamodel](ecore/RBAC). [(ecore source, archived)](https://web.archive.org/web/20201127060001/https://www.cs.colostate.edu/remodd/v1/content/rbac-metamodel-ecore-format-ocl-well-formedness-rules)
 
 ## OCL benchmark
 
 * [B1](oclBench/b1)
 * [B3](oclBench/b3)
-* [B1(after applying extensions)](oclBench/b1_ext)
-* [B3(after applying extensions)](oclBench/b3_ext)
-* [Proposed extensions](oclBench/extensions)
+* [Proposed extensions](https://github.com/gsdlab/clafer/blob/master/doc/proposed-extensions.md): set comprehension, reverse reference and transitive closure, with their status and workarounds
 
 ## Other cool examples
 

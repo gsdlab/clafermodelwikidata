@@ -6,7 +6,7 @@ toc: false
 
 > Back to [Introduction](/MOO/Introduction)
 
-Here's a simple example of a model suitable for optimization using [ClaferMoo](https://github.com/gsdlab/claferMooStandalone).
+Here's a simple example of a model suitable for optimization using [chocosolver](https://github.com/gsdlab/chocosolver) with the option `--moo`.
 In order to analyze the model and explore the Pareto front in ClaferMoo Visualizer, click the link below:
 
 ```{.clafer .mooviz}

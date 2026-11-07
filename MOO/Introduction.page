@@ -14,17 +14,17 @@ The challenge faced by product-line engineers is discovering which variants are 
 Figure 1 presents a workflow for multi-objective modeling in product line engineering:
 
 <figure>
-  <img src="/img/MOOworkflow.jpg" width="650px"/>
+  <img src="/MOO/MOOworkflow.jpg" width="650px"/>
 <figcaption>Fig. 1: Multi-Objective Modeling Workflow</figcaption>
 </figure>
 
-The entire workflow is supported by Clafer Tools 0.4.2:
+The entire workflow is supported by the Clafer tools:
 
 * In phases *Variability Modeling* and *Measurement*, we use [Clafer](https://github.com/gsdlab/clafer) for specifying the feature models, quality attributes, individual feature contributions to quality, and optimization objectives. 
   * For web-based editing, we use [ClaferIDE](https://github.com/gsdlab/ClaferIDE).
   * For analyzing the variability space, we use [Clafer Configurator](https://github.com/gsdlab/ClaferConfigurator).
-* In phase *Multi-Objective Optimization*, we use [ClaferMoo](https://github.com/gsdlab/claferMooStandalone). 
-* Finally, in phase *Visualization & Exploration*, we use [ClaferMoo Visualizer](https://github.com/gsdlab/claferMooVisualizer).
+* In phase *Multi-Objective Optimization*, we use [chocosolver](https://github.com/gsdlab/chocosolver) with the option `--moo`, which computes the Pareto-optimal instances of a model with objectives.
+* Finally, in phase *Visualization & Exploration*, we use [ClaferMoo Visualizer](https://github.com/gsdlab/ClaferMooVisualizer), which runs `chocosolver --moo` on the model.
 
 # Examples
 

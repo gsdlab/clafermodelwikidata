@@ -4,7 +4,7 @@ title: Introduction to ADAS fault-tolerant architecture modeling in Clafer
 
 The goal of this example is to demonstrate how Clafer can be used to model the hardware components which can fail and the impact on the available functionality of the system.
 
-We build the model of the AP system using the reference model that can be found in our [technical report](http://gsd.uwaterloo.ca/node/667).
+We build the model of the AP system using the reference model that can be found in our [technical report](https://gsd.uwaterloo.ca/publications/view/667.html).
 For the auto pilot we only consider one of the features, adaptive cruise control (ACC).
 The image below shows the functional analysis architecture of a simple ACC system. There are two LIDARs which are placed at the front of the car on the driver and passenger sides. There is also a short range radar which is placed at the front of the car. We do not model the actuators but rather just model the input into the main speed controller.
 

@@ -2,7 +2,7 @@
 title: the Linux Kernel KConfig model sample
 ...
 
-The model comes from the [ASE paper](http://gsd.uwaterloo.ca/node/251)
+The model comes from the [ASE paper](https://gsd.uwaterloo.ca/publications/view/251.html)
 
 ```clafer
 abstract tristate

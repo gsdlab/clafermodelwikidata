@@ -34,7 +34,7 @@ We provide extensions for
 
 #### Set up
 
-There is no need for installation. Just download the archive from [Clafer Tools Binary Distribution](gsd.uwaterloo.ca/clafer-tools-binary-distributions) and unzip to the hard drive or a USB memory stick. Add the location to `PATH`.
+There is no need for installation. Just download the archive from [Clafer Tools Binary Distributions](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/) and unzip to the hard drive or a USB memory stick. Add the location to `PATH`.
 
 #### Invoking the Clafer compiler and the instance generator
 

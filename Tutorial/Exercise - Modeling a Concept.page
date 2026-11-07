@@ -4,7 +4,7 @@ toc: false
 ...
 
 The goal of the exercise is to reconstruct the model of a concrete concept: `book`. Please write down the model based on the domain description below and compare it with the reference solution provided in the last section. The instructions below are designed for "top-down" or "abstraction-first" analysis, which is suitable when the concept is well understood. An example of a "concrete-to-abstract" analysis, which is most suitable for concepts discovery from examples, can be found at:
-[Concrete-to-abstract modeling with Clafer example](http://gsd.uwaterloo.ca/node/356).
+[Concrete-to-abstract modeling with Clafer example](https://gsd.uwaterloo.ca/node/356.html).
 
 Idea/a concept/a topic
 ----------------------
