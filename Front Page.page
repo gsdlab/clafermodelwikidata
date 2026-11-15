@@ -10,9 +10,9 @@ For installation, visit [Software](http://www.clafer.org/p/software.html).
 Each wiki page contains a single Clafer model. The model can be split into model fragments and interwoven with rich-text contents (i.e., *literate modeling*). The model is compiled using the Clafer compiler and rendered as HTML, which provides syntax and error highlighting and hyperlinking, and as a Graph, which provides a different view on the model that emphasizes inheritance and references. Double click on the graph shows/hides references.
 
 ## Release announcements and changes
-  | 0.5.8 initial values
+  | [0.5.8](https://www.clafer.org/2026/11/clafer-tools-and-web-tools-058-released.html) initial values and temporal semantics
 
-  | 0.5.7 explicit Clafer is valid Clafer
+  | [0.5.7](https://www.clafer.org/2026/11/clafer-tools-and-web-tools-057-released.html) explicit Clafer is valid Clafer
 
   | [0.5.6](https://www.clafer.org/2026/11/clafer-tools-and-web-tools-056-released.html) temporal reasoning
 
