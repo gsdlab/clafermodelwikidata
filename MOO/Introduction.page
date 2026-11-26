@@ -23,8 +23,8 @@ The entire workflow is supported by the Clafer tools:
 * In phases *Variability Modeling* and *Measurement*, we use [Clafer](https://github.com/gsdlab/clafer) for specifying the feature models, quality attributes, individual feature contributions to quality, and optimization objectives. 
   * For web-based editing, we use [ClaferIDE](https://github.com/gsdlab/ClaferIDE).
   * For analyzing the variability space, we use [Clafer Configurator](https://github.com/gsdlab/ClaferConfigurator).
-* In phase *Multi-Objective Optimization*, we use [chocosolver](https://github.com/gsdlab/chocosolver) with the option `--moo`, which computes the Pareto-optimal instances of a model with objectives.
-* Finally, in phase *Visualization & Exploration*, we use [ClaferMoo Visualizer](https://github.com/gsdlab/ClaferMooVisualizer), which runs `chocosolver --moo` on the model.
+* In phase *Multi-Objective Optimization*, we use [clafersg](https://github.com/gsdlab/chocosolver) (formerly `chocosolver`) with the option `--moo`, which computes the Pareto-optimal instances of a model with objectives.
+* Finally, in phase *Visualization & Exploration*, we use [ClaferMoo Visualizer](https://github.com/gsdlab/ClaferMooVisualizer), which runs `clafersg --moo` on the model.
 
 # Examples
 

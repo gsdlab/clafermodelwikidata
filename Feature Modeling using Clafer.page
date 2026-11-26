@@ -41,7 +41,7 @@ There is no need for installation. Just download the archive from [Clafer Tools 
 The instructions are in the READMEs of the respective tools:
 
 * [Clafer compiler usage](https://github.com/gsdlab/Clafer#usage).
-* [Choco-based instance generator and optimizer](https://github.com/gsdlab/chocosolver#getting-started-with-the-cli). See the detailed [interactive session usage](https://github.com/gsdlab/chocosolver#cli-interactive-mode).
+* [Choco-based instance generator and optimizer, `clafersg`](https://github.com/gsdlab/chocosolver#getting-started-with-the-cli), which also generates the traces of temporal models with Alloy. See the detailed [interactive session usage](https://github.com/gsdlab/chocosolver#cli-interactive-mode).
 * [Alloy-based instance generator](https://github.com/gsdlab/ClaferIG#usage). See the detailed [interactive session usage](https://github.com/gsdlab/claferIG/#interactive-session-usage).
 
 We recommend using the Choco-based instance generator for most purposes since it is faster and it can perform multi-objective optimization.

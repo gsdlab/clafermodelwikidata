@@ -90,11 +90,11 @@ Notes on the model:
     * `html`: `model.html`, the model as an HTML fragment, as the wiki shows it.
     * `graph`: `model.dot`, a graph of the model in the DOT language of GraphViz.
     * `cvlgraph`: `model.cvl.dot`, a graph of the model in the Common Variability Language (CVL) notation.
-    * `choco`: `model.js`, the input of the Choco-based tools (`chocosolver`, ClaferMooVisualizer, ClaferConfigurator).
+    * `choco`: `model.js`, the input of the Choco-based tools (`clafersg`, ClaferMooVisualizer, ClaferConfigurator; `clafersg` solves a `.cfr` file itself, with its Java frontend).
 * The modes `html`, `graph` and `cvlgraph` keep the abstract clafers that have no instances, as if `-k` (`--keep-unused`) were given.
 * `--explicit` compiles an explicit model, as `-m clafer` prints it. It is a shorthand for `-f -k -l --ss=none`; the model above names it `explicitModel`.
-* `-v` (`--validate`) checks the outputs of all modes with the tools that read them: `alloy6.2.0.jar` for Alloy, `chocosolver.jar` for Choco, `dot` for graphs, and the compiler itself for the explicit model, which must compile to itself. The jars are looked up in `--tooldir`, by default the current folder. The compiler exits with 1 when a tool rejects an output.
-* `--minint`, `--maxint` and `--decimal-digits` apply to the Choco output. Without them, chocosolver uses the range -128..127, and the decimals have as many fractional digits as the model's decimal literals.
+* `-v` (`--validate`) checks the outputs of all modes with the tools that read them: `alloy6.2.0.jar` for Alloy, `clafersg.jar` for Choco, `dot` for graphs, and the compiler itself for the explicit model, which must compile to itself. The jars are looked up in `--tooldir`, by default the current folder. The compiler exits with 1 when a tool rejects an output.
+* `--minint`, `--maxint` and `--decimal-digits` apply to the Choco output. Without them, clafersg uses the range -128..127, and the decimals have as many fractional digits as the model's decimal literals.
 * `--meta-data` also writes `model.cfr-map` (the fully qualified names, least-partially-qualified names and UIDs) and, in the Alloy and Choco modes, `model.cfr-scope` (the scopes). In the Clafer mode, it writes the explicit model's scope file, `model.des.cfr-scope`.
 * `--timeout-analysis` stops the compiler after the given number of seconds.
 * `--import FILE` compiles the model with the model in `FILE`, a path or an http/https URL. It can be repeated. `--import-root`, `--public-imports` and `--import-base` restrict what can be imported, e.g., when the compiler runs on a server. The model above names the argument `importFile`.

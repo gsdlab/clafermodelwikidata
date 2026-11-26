@@ -242,7 +242,7 @@ Constraints are used for instance generation.
 An assertion is a boolean expression that we are checking whether it is true for all instances of the model.
 A failed assertion means there exists an instance for which the boolean expression is not true.
 An assertion can be nested in a clafer; it then holds for each of its instances.
-To check the assertions of a model, use the command `check` of claferIG or the button Check of ClaferIDE.
+To check the assertions of a model, use the command `check` of claferIG or of `clafersg --repl`, or the button Check of ClaferIDE.
 Each failed assertion gives a counterexample.
 The check is bounded: no counterexample means that the assertion holds within the scopes and the maximum trace length, not in general.
 
