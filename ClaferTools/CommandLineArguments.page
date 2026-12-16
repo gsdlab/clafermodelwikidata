@@ -5,7 +5,34 @@ categories: dogfooding
 
 > Back to [Clafer Tools](/ClaferTools/Overview)
 
-The following model describes the command line arguments of the Clafer compiler, as of Clafer 0.5.7, and the dependencies among them. `clafer --help` lists the arguments with their descriptions.
+# Java-first commands (0.6.1)
+
+Use Java 21+ with the `claferc` and `clafersg` launchers and their companion jars. `claferc --help` describes the Java compiler's current options; `clafersg --help` describes solving options.
+
+```sh
+claferc model.cfr
+claferc --tl=20 temporal.cfr
+claferc -m alloy -m html -m json model.cfr
+claferc -m clafer model.cfr
+claferc -m clafer -o model.cfr
+claferc -m clafer --core --record-provenance model.cfr
+claferc --explicit -m alloy model.des.cfr
+claferc -m html --self-contained --add-graph --add-comments model.cfr
+claferc --import=base.cfr model.cfr
+clafersg --file model.cfr --maxint=100 -n 1 --prettify
+clafersg --file model.cfr --repl --prettify
+clafersg --file model.cfr -v
+```
+
+The default compiler output is Alloy (`model.als`). Repeated `-m` options produce several outputs; `-o` prints to the console. Rich explicit output is `model.des.cfr`; `--core --record-provenance` writes `model.core.cfr` with source origins. HTML graph directives require Graphviz `dot`. Native `.cfr` solving needs no generated `.js` file and no Haskell compiler. Compilation does not establish satisfiability; inspect instances and check assertions within the chosen scopes, integer range and trace length.
+
+The default solver uses Choco for ordinary static models and Alloy for temporal ones; `--backend z3` selects Z3. In the REPL, `n` requests another solution and `check` checks assertions. `clafersg -v` checks assertions; `claferc -v` validates generated artifacts, a different operation.
+
+See the [cheat sheet](/Clafer%20Cheat%20Sheet) for language and backend details. Static Alloy solving with `claferIG` and generated JavaScript for an older consumer remain optional legacy workflows. For the latter, explicitly install the Haskell compiler and use `clafer -m choco model.cfr`.
+
+# Legacy compiler argument model
+
+The following historical model describes the Haskell `clafer` command line as of Clafer 0.5.7, and dependencies among its arguments. Its examples deliberately use `clafer`; they are not a specification of the Java compiler or its installation requirements. `clafer --help` describes an installed legacy compiler.
 
 Some clafers for argument modeling. These types are needed to distinguish arguments and their values from any other clafers used for grouping etc.:
 
@@ -21,7 +48,7 @@ abstract Value
 abstract DefaultValue
 ```
 
-# The model
+## The model
 
 A command line either compiles a model, translates an Ecore model into Clafer, or prints information about the compiler.
 
@@ -100,7 +127,7 @@ Notes on the model:
 * `--import FILE` compiles the model with the model in `FILE`, a path or an http/https URL. It can be repeated. `--import-root`, `--public-imports` and `--import-base` restrict what can be imported, e.g., when the compiler runs on a server. The model above names the argument `importFile`.
 * `-e` (`--ecore2clafer`) translates an Ecore model into Clafer with `ecore2clafer.jar` from `--tooldir`; all other arguments are ignored.
 
-# Options in the model
+## Options in the model
 
 A model can give its own arguments in its first line, which starts with `//# OPTIONS`, e.g.:
 
@@ -111,7 +138,7 @@ x -> integer = 500
 
 An argument given on the command line takes precedence over the same argument in the model. The imports of both are kept. In `//# OPTIONS`, the file of `--import` is relative to the model's folder or URL.
 
-# Examples
+## Legacy examples
 
 Here are a few examples of using the arguments for different kinds of outputs:
 
