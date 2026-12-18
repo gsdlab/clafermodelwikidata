@@ -1,3 +1,5 @@
 ##### Clafer Model Wiki Data Version 0.6.1, unreleased
 
+* Clafer Cheat Sheet: how to give a real an exact value without a finite decimal expansion, e.g., 54/17, with a product constraint (`[ val * 17 = 54 ]`), as gsdlab/clafer#137 has it.
+
 * Add Java-first compiler and solver commands to the command-line page and cheat sheet, including core/provenance output and bounded assertion checking. Mark the historical Haskell argument model and JavaScript export examples as legacy workflows.
