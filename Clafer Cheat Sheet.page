@@ -35,7 +35,7 @@ See Backend Compatibility below for what each backend solves and the language fe
 
 Legacy workflows using the compiler `clafer` and instance generator `claferIG` implemented in Haskell remain available.
 The implementation in Java achieved [feature parity](https://github.com/gsdlab/clafer-java/issues/117).
-The constructs marked *(Java, 0.7.0)* below are only in the implementation in Java.
+The constructs marked *(Java, 0.7.0)* below are only in the implementation in Java; the [table of language features](#language-features) gives the support of each backend and compiler.
 
 ## Predefined sets
 
@@ -1003,12 +1003,13 @@ Alloy and Z3 also check assertions (`check`, `-v`) of static and temporal models
 
 ## Language features
 
-The following table provides versions in which support for a given feature was added to the Alloy-based, Choco-solver-based and Z3-based backends.
+The following table provides versions in which support for a given feature was added to the Alloy-based, Choco-solver-based and Z3-based backends of `clafersg`.
+The last column says whether the Haskell compiler `clafer` supports it, and so ClaferIG. The Java compiler `claferc` supports all of them.
 
 <table>
 
 <tr>
-<th>Language Feature</th><th>Alloy</th><th>Choco-solver</th><th>Z3</th>
+<th>Language Feature</th><th>Alloy</th><th>Choco-solver</th><th>Z3</th><th>Haskell compiler</th>
 </tr>
 
 <tr>
@@ -1016,6 +1017,7 @@ The following table provides versions in which support for a given feature was a
 <td>0.3.9</td>
 <td>0.4.3</td>
 <td>0.6.1</td>
+<td>yes</td>
 </tr>
 
 <tr>
@@ -1023,6 +1025,7 @@ The following table provides versions in which support for a given feature was a
 <td>0.3.9</td>
 <td>0.4.2</td>
 <td>0.6.1</td>
+<td>yes</td>
 </tr>
 
 <tr>
@@ -1030,6 +1033,7 @@ The following table provides versions in which support for a given feature was a
 <td>&nbsp;&nbsp;&nbsp;-</td>
 <td>0.3.9</td>
 <td>0.6.1</td>
+<td>yes (Choco-solver)</td>
 </tr>
 
 <tr>
@@ -1037,6 +1041,7 @@ The following table provides versions in which support for a given feature was a
 <td>0.3.9</td>
 <td>0.4.2</td>
 <td>0.6.1</td>
+<td>yes</td>
 </tr>
 
 <tr>
@@ -1044,6 +1049,7 @@ The following table provides versions in which support for a given feature was a
 <td>0.3.9</td>
 <td>0.4.2</td>
 <td>0.6.1</td>
+<td>yes</td>
 </tr>
 
 <tr>
@@ -1051,6 +1057,7 @@ The following table provides versions in which support for a given feature was a
 <td>0.4.0</td>
 <td>0.4.4</td>
 <td>0.6.1</td>
+<td>yes</td>
 </tr>
 
 <tr>
@@ -1058,6 +1065,7 @@ The following table provides versions in which support for a given feature was a
 <td>0.4.1</td>
 <td>0.4.1</td>
 <td>&nbsp;&nbsp;&nbsp;-</td>
+<td>yes</td>
 </tr>
 
 <tr>
@@ -1065,6 +1073,7 @@ The following table provides versions in which support for a given feature was a
 <td>0.4.1</td>
 <td>0.4.1</td>
 <td>0.6.1</td>
+<td>yes</td>
 </tr>
 
 <tr>
@@ -1072,6 +1081,7 @@ The following table provides versions in which support for a given feature was a
 <td>0.4.3</td>
 <td>0.4.2</td>
 <td>0.6.1</td>
+<td>yes</td>
 </tr>
 
 <tr>
@@ -1079,6 +1089,7 @@ The following table provides versions in which support for a given feature was a
 <td>0.3.0</td>
 <td>0.4.2</td>
 <td>0.6.1</td>
+<td>yes</td>
 </tr>
 
 <tr>
@@ -1086,6 +1097,7 @@ The following table provides versions in which support for a given feature was a
 <td>&nbsp;&nbsp;&nbsp;-</td>
 <td>0.5.5</td>
 <td>0.6.1</td>
+<td>yes (Choco-solver)</td>
 </tr>
 
 <tr>
@@ -1093,6 +1105,7 @@ The following table provides versions in which support for a given feature was a
 <td>0.5.6</td>
 <td>&nbsp;&nbsp;&nbsp;-</td>
 <td>0.6.1</td>
+<td>yes (Alloy)</td>
 </tr>
 
 <tr>
@@ -1100,6 +1113,7 @@ The following table provides versions in which support for a given feature was a
 <td>&nbsp;&nbsp;&nbsp;-</td>
 <td>&nbsp;&nbsp;&nbsp;-</td>
 <td>0.6.1</td>
+<td>compiles, without output for a backend</td>
 </tr>
 
 <tr>
@@ -1107,6 +1121,7 @@ The following table provides versions in which support for a given feature was a
 <td>0.5.8</td>
 <td>0.5.8 (static models)</td>
 <td>0.6.1</td>
+<td>yes</td>
 </tr>
 
 <tr>
@@ -1114,20 +1129,63 @@ The following table provides versions in which support for a given feature was a
 <td>0.5.4</td>
 <td>0.5.4</td>
 <td>0.6.1</td>
+<td>yes</td>
 </tr>
 
 <tr>
-<td>Indexed sequences, <code>for</code>, <code>if</code>, and parameters</td>
-<td>0.7.0</td>
-<td>0.7.0</td>
-<td>0.7.0</td>
+<td><code>let</code></td>
+<td>0.5.8</td>
+<td>0.5.8</td>
+<td>0.6.1</td>
+<td>yes</td>
 </tr>
 
 <tr>
-<td><code>sum</code>, <code>product</code> and <code>count</code> with <code>where</code></td>
-<td>0.7.0 (integers)</td>
-<td>0.7.0 (integers)</td>
+<td>Indexed sequences, e.g., <code>bit[8]</code>, and slices</td>
 <td>0.7.0</td>
+<td>0.7.0</td>
+<td>0.7.0</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
+</tr>
+
+<tr>
+<td>Compile-time <code>for</code> and <code>if</code></td>
+<td>0.7.0</td>
+<td>0.7.0</td>
+<td>0.7.0</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
+</tr>
+
+<tr>
+<td>Parameterized abstract clafers, e.g., <code>Latin&lt;N&gt;</code></td>
+<td>0.7.0</td>
+<td>0.7.0</td>
+<td>0.7.0</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
+</tr>
+
+<tr>
+<td><code>some</code>, <code>all</code> and <code>sum</code> over indices</td>
+<td>0.7.0</td>
+<td>0.7.0</td>
+<td>0.7.0</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
+</tr>
+
+<tr>
+<td><code>sum</code> and <code>product</code> with <code>where</code>, over integers; <code>count</code></td>
+<td>0.7.0</td>
+<td>0.7.0</td>
+<td>0.7.0</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
+</tr>
+
+<tr>
+<td><code>sum</code> and <code>product</code> with <code>where</code>, over decimals, reals and bitvectors</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
+<td>0.7.0</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
 </tr>
 
 <tr>
@@ -1135,6 +1193,15 @@ The following table provides versions in which support for a given feature was a
 <td>0.7.0</td>
 <td>0.7.0</td>
 <td>0.7.0</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
+</tr>
+
+<tr>
+<td>Hexadecimal and binary literals</td>
+<td>0.7.0</td>
+<td>0.7.0</td>
+<td>0.7.0</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
 </tr>
 
 <tr>
@@ -1142,6 +1209,7 @@ The following table provides versions in which support for a given feature was a
 <td>&nbsp;&nbsp;&nbsp;-</td>
 <td>&nbsp;&nbsp;&nbsp;-</td>
 <td>0.7.0</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
 </tr>
 
 <tr>
@@ -1149,6 +1217,7 @@ The following table provides versions in which support for a given feature was a
 <td>&nbsp;&nbsp;&nbsp;-</td>
 <td>&nbsp;&nbsp;&nbsp;-</td>
 <td>0.7.0</td>
+<td>&nbsp;&nbsp;&nbsp;-</td>
 </tr>
 
 </table>
