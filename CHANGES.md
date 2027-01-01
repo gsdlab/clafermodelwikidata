@@ -1,3 +1,7 @@
+##### Clafer Model Wiki Data, Unreleased
+
+* Links point to the Java tools' renamed repository, [gsdlab/clafer-java](https://github.com/gsdlab/clafer-java) (formerly gsdlab/chocosolver).
+
 ##### Clafer Model Wiki Data Version 0.6.1, Dec 22, 2026
 
 * Clafer Cheat Sheet: how to give a real an exact value without a finite decimal expansion, e.g., 54/17, with a product constraint (`[ val * 17 = 54 ]`), as gsdlab/clafer#137 has it.
