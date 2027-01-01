@@ -38,7 +38,7 @@ AutoPilot : System
                 [type = EEDeviceNode]
 
             frontRadarSensor : DeviceNode ?
-                [type = EEDeviceNode]
+                [type = SmartDeviceNode]
             frontCameraSensor : DeviceNode ?
                 [type = EEDeviceNode]
 

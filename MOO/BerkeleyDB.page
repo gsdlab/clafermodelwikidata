@@ -8,7 +8,7 @@ toc: false
 
 Here we have another example adapted and scaled down from SQJ 2011
 
-In order to analyze the model, click the link below: (not the right link)
+In order to analyze the model, click the link below:
 
 ```{.clafer .mooviz}
 ```
@@ -16,6 +16,7 @@ In order to analyze the model, click the link below: (not the right link)
 First, we need to define components with some quality attributes `price`, `footprint`, and `reliability`:
 
 ```clafer
+//# OPTIONS --maxint=4095
 abstract IMeasurable
     price -> integer
     footprint -> integer
@@ -106,8 +107,8 @@ Finally, we define the optimization goals:
 << maximize simpleConfig.total_reliability >>
 ```
 
-The analyzer will fail to produce any instances because the default maximum integer is too small.
-Set the `max int` parameter to 4095 and click on `Optimize` just above the editor.
+By default, the integers of the Choco-solver backend go from -128 to 127, and the model has no instances in this range.
+The first line of the model, `//# OPTIONS --maxint=4095`, sets a larger one.
 
 ```{.clafer .mooviz}
 ```
