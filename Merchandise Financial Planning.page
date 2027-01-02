@@ -185,6 +185,12 @@ OriginalPlan2012: OriginalPlan
     [  PlanCreatedBy = MerchandisePlanner
      //        planSeenInTheFollowingViews = Targets2012ReviewView
        retailChannels.store ]
+LastYearPlan2011: LastYear
+    [  PlanCreatedBy = MerchandisePlanner
+       retailChannels.internet ]
+WaitingForApproval2012: WaitingForApproval
+    [  PlanCreatedBy = MerchandisePlanner
+       retailChannels.store ]
 ```
 
 ## 2.11. Metric
@@ -309,11 +315,11 @@ abstract workflow
     [followedBy != workflow] //if I want to say can't be followed by the same workflow instance.
 
 // The following two constraints ensure that pre-season isn't proceeded by anything and is followed by in-season.
-    [all v: workflow | v.workflowPlanningSeason.preSeasonPlanning => no proceededBy]
+    [all v: workflow | v.workflowPlanningSeason.preSeasonPlanning => no v.proceededBy]
     [all v: workflow | v.workflowPlanningSeason.preSeasonPlanning => v.followedBy.workflowPlanningSeason.inSeasonPlanning]
 
 // The following two constraints ensure that in-season is proceeded by pre-season and isn't followed by anything.
-    [all v: workflow | v.workflowPlanningSeason.inSeasonPlanning => no followedBy]
+    [all v: workflow | v.workflowPlanningSeason.inSeasonPlanning => no v.followedBy]
     [all v: workflow | v.workflowPlanningSeason.inSeasonPlanning => v.proceededBy.workflowPlanningSeason.preSeasonPlanning]
     views -> view +
 
@@ -380,7 +386,7 @@ Targets2012ApprovalView: view
     [  viewBelongsTo = PreSeasonTargetSettingWorkflow
        specificRole = PlanningDirector
        measures = LyMarkdown
-       planversion = TargetPlan2012
+       planversion = WaitingForApproval2012
        viewType.Approval ]
 Targets2012ReviewView: view
     [  viewBelongsTo = InSeasonTargetSettingWorkflow

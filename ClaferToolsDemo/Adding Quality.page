@@ -8,6 +8,7 @@ toc: false
 The customer is interested in non-functional qualities, such as, `productivity`, `cost`, `batterylife`, and `security`. Bob creates an abstract clafer with these quality attributes.
 
 ```clafer
+//# OPTIONS --maxint=1000
 abstract Feature
     productivity -> integer
     cost -> integer

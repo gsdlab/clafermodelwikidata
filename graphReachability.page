@@ -110,7 +110,7 @@ Playing with the model
 ----------------------
 
 Use ClaferIDE with the Alloy-based backend to see all graphs in which the node `N4` is reachable. 
-The Choco-based backend does not yet support nested abstract clafers but one can already escape into `chocosolver`'s JavaScript using the `[choco|` ... `|]` escape.
+The Choco-solver-based backend does not yet support nested abstract clafers but one can already escape into `chocosolver`'s JavaScript using the `[choco|` ... `|]` escape.
 
 > Tip: in IDE, you can keep the ClaferIG session running but you must click on `Compile` button after each change to the model. ClaferIG will then reload the session and keep all settings, such as, scopes and bitwidth.
 

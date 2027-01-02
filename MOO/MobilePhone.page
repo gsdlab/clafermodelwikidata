@@ -14,9 +14,11 @@ In order to analyze the model and explore the Pareto front in ClaferMoo Visualiz
 
 ## Modeling the Optimization Problem
 
-First, we need to define features with some quality attributes `productivity`, `cost`, `batterylife`, and `security`:
+First, we need to define features with some quality attributes `productivity`, `cost`, `batterylife`, and `security`.
+The first line of the model sets the range of integers: some optimal phones cost more than 127, the default maximum of the Choco-solver backend.
 
 ```clafer
+//# OPTIONS --maxint=1000
 abstract Feature
     productivity -> integer
     cost -> integer

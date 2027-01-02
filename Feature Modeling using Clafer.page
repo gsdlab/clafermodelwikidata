@@ -41,16 +41,16 @@ There is no need for installation. Just download the archive from [Clafer Tools 
 The instructions are in the READMEs of the respective tools:
 
 * [Clafer compiler usage](https://github.com/gsdlab/Clafer#usage).
-* [Choco-based instance generator and optimizer, `clafersg`](https://github.com/gsdlab/clafer-java#getting-started-with-the-cli), which also generates the traces of temporal models with Alloy. See the detailed [interactive session usage](https://github.com/gsdlab/clafer-java#cli-interactive-mode).
+* [Choco-solver-based instance generator and optimizer, `clafersg`](https://github.com/gsdlab/clafer-java#quick-start), which also generates the traces of temporal models with Alloy. See the detailed [interactive session usage](https://github.com/gsdlab/clafer-java#cli-interactive-mode).
 * [Alloy-based instance generator](https://github.com/gsdlab/ClaferIG#usage). See the detailed [interactive session usage](https://github.com/gsdlab/claferIG/#interactive-session-usage).
 
-We recommend using the Choco-based instance generator for most purposes since it is faster and it can perform multi-objective optimization.
+We recommend using the Choco-solver-based instance generator for most purposes since it is faster and it can perform multi-objective optimization.
 
 ## On-line
 
 ### ClaferIDE
 
-For editing, compiling, and instantiating full Clafer models, we provide [ClaferIDE](https://wiselab.uwaterloo.ca/claferide/). The tool provides an editor with syntax highlighting and good indentation support. The tool also integrates the compiler and the Alloy-based and Choco3-based instance generators.
+For editing, compiling, and instantiating full Clafer models, we provide [ClaferIDE](https://wiselab.uwaterloo.ca/claferide/). The tool provides an editor with syntax highlighting and good indentation support. The tool also integrates the compiler and the Alloy-based and Choco-solver-based instance generators.
 
 ### ClaferConfigurator
 
