@@ -175,7 +175,7 @@ We let the reader appreciate the simplicity, conciseness, and declarative nature
 
 * [B1](oclBench/b1)
 * [B3](oclBench/b3)
-* [Proposed extensions](https://github.com/gsdlab/clafer/blob/master/doc/proposed-extensions.md): set comprehension, reverse reference and transitive closure, with their status and workarounds
+* [Proposed extensions](https://github.com/gsdlab/clafer/blob/main/doc/proposed-extensions.md): set comprehension, reverse reference and transitive closure, with their status and workarounds
 
 ## Other cool examples
 

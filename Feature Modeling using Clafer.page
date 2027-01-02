@@ -8,7 +8,7 @@ The subset of Clafer most relevant to feature modeling is presented in these two
 
 * Feature modeling using Clafer tutorial
 
->The tutorial [Attributed Feature Models in Clafer](https://github.com/gsdlab/clafer/raw/master/doc/tutorial/attributed/doc.pdf) explains how to read and encode attributed feature models in Clafer. It also presents Clafer constructions that go beyond feature modeling but which are useful for encoding variability models.
+>The tutorial [Attributed Feature Models in Clafer](https://github.com/gsdlab/clafer/raw/main/doc/tutorial/attributed/doc.pdf) explains how to read and encode attributed feature models in Clafer. It also presents Clafer constructions that go beyond feature modeling but which are useful for encoding variability models.
 
 * Feature modeling with quality and multi-objective optimization using Clafer
 

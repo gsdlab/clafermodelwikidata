@@ -33,7 +33,7 @@ The compiler resolves names in this order:
 3. **Reference targets** (`a -> X`, `a ->> X`). The target is an expression, which is resolved globally, without the context of the clafer (see [Reference targets](#reference-targets)).
 4. **Expressions** in constraints, assertions and objectives, in the context of the clafer that contains them (see [Expressions](#expressions)). First, siblings with the same name are reported as `Duplicate name: b`.
 5. **Refinement checks.** A clafer that extends a nested abstract clafer must be properly nested, and a redefinition may only narrow the cardinality, turn a bag reference into a set reference, and narrow the target (see [Redefinition](#redefinition)).
-6. **Types**, which add the implicit `dref`s, e.g., `[ link.speed = 3 ]` compares `link.dref.speed.dref`, and **the root**, which resolves the uses of `root` and of `parent` at the top level (see [`doc/root.md`](https://github.com/gsdlab/clafer/blob/master/doc/root.md)).
+6. **Types**, which add the implicit `dref`s, e.g., `[ link.speed = 3 ]` compares `link.dref.speed.dref`, and **the root**, which resolves the uses of `root` and of `parent` at the top level (see [`doc/root.md`](https://github.com/gsdlab/clafer/blob/main/doc/root.md)).
 
 With `--check-duplicates`, the compiler also requires every clafer name to be unique in the whole model (`--check-duplicates: Duplicate clafer names: b`).
 
