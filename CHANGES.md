@@ -10,7 +10,7 @@
 
 * Links point to the Java tools' renamed repository, [gsdlab/clafer-java](https://github.com/gsdlab/clafer-java) (formerly gsdlab/chocosolver).
 
-* Front Page: announcement of 0.7.0. Tutorial: it was written for Clafer 0.3.6.1, which is no longer the most recent release.
+* Front Page: announcement of 0.7.0. Tutorial: it was written for Clafer 0.3.6.1, and its examples also work with Clafer 0.7.0.
 
 ##### Clafer Model Wiki Data Version 0.6.1, Dec 22, 2026
 
