@@ -1,4 +1,6 @@
-##### Clafer Model Wiki Data, Unreleased
+##### Clafer Model Wiki Data Version 0.7.1, Unreleased
+
+* For Clafer 0.7.1.
 
 * Clafer Cheat Sheet: updated to 0.7.0, with indexed sequences, `for` and `if`, parameterized abstract clafers, aggregates with `where`, closures, bitvectors, and proofs with k-induction.
 
